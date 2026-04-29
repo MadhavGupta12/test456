@@ -10,8 +10,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 /**
- * Service implementation containing the business logic for Student management.
- * Delegates all database access to {@link StudentRepository}.
+ * Business logic for student management.
  */
 @Service
 public class StudentServiceImpl implements StudentService {
@@ -24,10 +23,6 @@ public class StudentServiceImpl implements StudentService {
         this.studentRepository = studentRepository;
     }
 
-    // -------------------------------------------------------
-    // Create
-    // -------------------------------------------------------
-
     @Override
     public Student createStudent(Student student) {
         validateStudentFields(student);
@@ -37,10 +32,6 @@ public class StudentServiceImpl implements StudentService {
         return saved;
     }
 
-    // -------------------------------------------------------
-    // Read
-    // -------------------------------------------------------
-
     @Override
     public List<Student> getAllStudents() {
         logger.info("Fetching all students");
@@ -49,18 +40,15 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Student getStudentById(Integer id) {
+        validateId(id);
         logger.info("Fetching student with id: {}", id);
         return studentRepository.findById(id)
                 .orElseThrow(() -> new StudentNotFoundException(id));
     }
 
-    // -------------------------------------------------------
-    // Update
-    // -------------------------------------------------------
-
     @Override
     public Student updateStudent(Integer id, Student student) {
-        // Ensure the student exists before updating
+        validateId(id);
         getStudentById(id);
         validateStudentFields(student);
 
@@ -76,13 +64,9 @@ public class StudentServiceImpl implements StudentService {
         return student;
     }
 
-    // -------------------------------------------------------
-    // Delete
-    // -------------------------------------------------------
-
     @Override
     public void deleteStudent(Integer id) {
-        // Ensure the student exists before deleting
+        validateId(id);
         getStudentById(id);
 
         logger.info("Deleting student with id: {}", id);
@@ -91,17 +75,10 @@ public class StudentServiceImpl implements StudentService {
         if (rowsAffected == 0) {
             throw new StudentNotFoundException(id);
         }
+
         logger.info("Student with id {} deleted successfully", id);
     }
 
-    // -------------------------------------------------------
-    // Validation helper
-    // -------------------------------------------------------
-
-    /**
-     * Validates that required fields are not null or blank.
-     * Throws {@link IllegalArgumentException} for invalid input.
-     */
     private void validateStudentFields(Student student) {
         if (student == null) {
             throw new IllegalArgumentException("Student payload must not be null.");
@@ -114,6 +91,16 @@ public class StudentServiceImpl implements StudentService {
         }
         if (student.getCourse() == null || student.getCourse().isBlank()) {
             throw new IllegalArgumentException("Student course must not be empty.");
+        }
+
+        student.setName(student.getName().trim());
+        student.setEmail(student.getEmail().trim());
+        student.setCourse(student.getCourse().trim());
+    }
+
+    private void validateId(Integer id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Student id must be a positive number.");
         }
     }
 }

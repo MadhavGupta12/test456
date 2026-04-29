@@ -1,38 +1,44 @@
 package com.example.studentcrud.model;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 /**
- * Represents a Student entity mapped to the 'students' table in the database.
+ * Represents a student record stored in the students table.
  */
 public class Student {
 
     private Integer id;
+
+    @NotBlank(message = "Student name must not be empty.")
+    @Size(max = 100, message = "Student name must be 100 characters or fewer.")
     private String name;
+
+    @NotBlank(message = "Student email must not be empty.")
+    @Email(message = "Student email must be valid.")
+    @Size(max = 150, message = "Student email must be 150 characters or fewer.")
     private String email;
+
+    @NotBlank(message = "Student course must not be empty.")
+    @Size(max = 100, message = "Student course must be 100 characters or fewer.")
     private String course;
 
-    // -------------------------
-    // Constructors
-    // -------------------------
-
-    public Student() {}
+    public Student() {
+    }
 
     public Student(Integer id, String name, String email, String course) {
-        this.id     = id;
-        this.name   = name;
-        this.email  = email;
+        this.id = id;
+        this.name = name;
+        this.email = email;
         this.course = course;
     }
 
-    // Constructor without id (used for create operations)
     public Student(String name, String email, String course) {
-        this.name   = name;
-        this.email  = email;
+        this.name = name;
+        this.email = email;
         this.course = course;
     }
-
-    // -------------------------
-    // Getters & Setters
-    // -------------------------
 
     public Integer getId() {
         return id;
@@ -66,17 +72,13 @@ public class Student {
         this.course = course;
     }
 
-    // -------------------------
-    // toString
-    // -------------------------
-
     @Override
     public String toString() {
         return "Student{" +
-               "id="     + id     +
-               ", name='"   + name   + '\'' +
-               ", email='"  + email  + '\'' +
-               ", course='" + course + '\'' +
-               '}';
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", course='" + course + '\'' +
+                '}';
     }
 }

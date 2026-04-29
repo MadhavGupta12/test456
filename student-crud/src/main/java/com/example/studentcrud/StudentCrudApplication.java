@@ -5,9 +5,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * Entry point for the Student CRUD Spring Boot application.
- *
- * Architecture overview:
- *   Controller  →  Service  →  Repository (JDBC)  →  PostgreSQL
  */
 @SpringBootApplication
 public class StudentCrudApplication {

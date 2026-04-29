@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>Student Management</h1>
+                </div>
+                <p class="subtitle">CRUD Operations with Spring Boot & PostgreSQL</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Form Card -->
+            <section class="card form-card">
+                <h2 id="formTitle">
+                    <i class="fas fa-plus-circle"></i> Add New Student
+                </h2>
+                <form id="studentForm">
+                    <input type="hidden" id="studentId">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">
+                                <i class="fas fa-user"></i> Full Name
+                            </label>
+                            <input type="text" id="name" placeholder="Enter student name" required>
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" id="email" placeholder="Enter email" required>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="course">
+                                <i class="fas fa-book"></i> Course
+                            </label>
+                            <input type="text" id="course" placeholder="Enter course name" required>
+                            <span class="error-message" id="courseError"></span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="fas fa-save"></i> Create Student
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Stats Cards -->
+            <section class="stats-container">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalStudents">0</span>
+                        <span class="stat-label">Total Students</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-male"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Active Records</span>
+                        <span class="stat-value" id="activeRecords">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Table Card -->
+            <section class="card table-card">
+                <div class="table-header">
+                    <h2>
+                        <i class="fas fa-list"></i> Student Records
+                    </h2>
+                    <div class="table-actions">
+                        <button class="btn btn-outline" id="refreshBtn" type="button">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <tr class="empty-row">
+                                <td colspan="5">
+                                    <div class="empty-state">
+                                        <i class="fas fa-inbox"></i>
+                                        <p>No students found. Add your first student above!</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer"></div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
